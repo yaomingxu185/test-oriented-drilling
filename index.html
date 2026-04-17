@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>题库中心</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-brand">
+      <div class="brand-logo">LLM</div>
+      <div class="brand-copy">
+        <strong>题库中心</strong>
+        <span>Practice Workspace</span>
+      </div>
+    </div>
+
+    <nav class="topnav" id="view-nav" aria-label="主导航">
+      <button type="button" data-view="practice" class="is-active">刷题中心</button>
+      <button type="button" data-view="library">题库练习</button>
+      <button type="button" data-view="test">自测模式</button>
+    </nav>
+
+    <div class="top-actions">
+      <span id="active-bank-pill" class="status-pill">未选择题库</span>
+      <span id="question-total-pill" class="status-pill subtle">0 题</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="left-rail">
+      <section class="panel left-panel">
+        <div class="panel-head">
+          <h2>功能入口</h2>
+        </div>
+        <div class="nav-list" id="side-view-nav">
+          <button type="button" data-view="practice" class="is-active">刷题中心</button>
+          <button type="button" data-view="library">题库练习</button>
+          <button type="button" data-view="test">自测模式</button>
+        </div>
+      </section>
+
+      <section class="panel left-panel bank-brief">
+        <div class="panel-head">
+          <h2>当前题库</h2>
+        </div>
+        <div id="bank-summary" class="bank-summary"></div>
+      </section>
+
+      <section class="panel left-panel" id="practice-pool-panel">
+        <div class="panel-head">
+          <h2>练习范围</h2>
+        </div>
+        <div class="nav-list" id="pool-mode">
+          <button type="button" data-pool="all" class="is-active">全部题</button>
+          <button type="button" data-pool="mistakes">错题集</button>
+          <button type="button" data-pool="unseen">未做题</button>
+        </div>
+      </section>
+
+      <section class="panel left-panel left-tip-panel" id="left-tip-panel">
+        <div class="panel-head">
+          <h2>使用说明</h2>
+        </div>
+        <p id="left-tip-text" class="left-tip"></p>
+      </section>
+    </aside>
+
+    <main class="main-stage">
+      <section class="page-banner">
+        <div>
+          <p id="page-kicker" class="page-kicker">练习</p>
+          <h1 id="page-title">刷题中心</h1>
+          <p id="hero-title" class="page-subtitle">正在准备题目...</p>
+        </div>
+      </section>
+
+      <section id="library-view" class="library-view hidden">
+        <div id="bank-grid" class="library-grid"></div>
+      </section>
+
+      <section id="workbench-view" class="content-grid">
+        <section class="panel exam-panel" id="exam-panel">
+          <div class="question-meta">
+            <div>
+              <p id="question-kicker" class="question-kicker">加载中</p>
+              <h2 id="question-text">正在准备题目...</h2>
+            </div>
+            <div class="question-tags">
+              <span id="question-category" class="tag"></span>
+              <span id="question-difficulty" class="tag"></span>
+              <span id="question-mode-pill" class="count-pill subtle-pill">刷题模式</span>
+            </div>
+          </div>
+
+          <div id="study-mode-banner" class="study-mode-banner hidden"></div>
+          <div id="test-banner" class="study-mode-banner test-banner hidden"></div>
+
+          <div id="option-list" class="option-list"></div>
+
+          <div class="exam-actions">
+            <button type="button" id="prev-question" class="ghost-button">上一题</button>
+            <button type="button" id="submit-answer" class="primary-button">提交答案</button>
+            <button type="button" id="next-question" class="ghost-button">下一题</button>
+            <button type="button" id="reveal-answer" class="text-button">查看答案</button>
+          </div>
+
+          <div id="feedback-card" class="feedback-card hidden"></div>
+          <div id="test-result-card" class="result-card hidden"></div>
+        </section>
+
+        <aside class="right-rail">
+          <section class="panel topic-panel">
+            <div class="panel-head">
+              <h2 id="topic-panel-title">当前练习</h2>
+            </div>
+            <p id="topic-title" class="topic-title">未选择题库</p>
+            <p id="topic-copy" class="topic-copy"></p>
+          </section>
+
+          <section class="panel answer-card">
+            <div class="panel-head">
+              <h2 id="answer-card-title">答题卡</h2>
+              <span id="question-count-pill" class="count-pill">0 / 0</span>
+            </div>
+            <div id="question-map" class="question-map"></div>
+            <div id="stat-grid" class="stat-grid"></div>
+          </section>
+
+          <section class="panel settings-card" id="practice-settings">
+            <div class="panel-head">
+              <h2>练习设置</h2>
+            </div>
+
+            <button type="button" id="study-mode-toggle" class="mode-toggle">
+              <span class="mode-toggle-copy">
+                <strong>背题模式</strong>
+                <span>直接标绿正确答案并展开解析，不计入作答记录。</span>
+              </span>
+              <span id="study-mode-state" class="mode-toggle-state">关闭</span>
+            </button>
+
+            <div class="segmented" id="order-mode">
+              <button type="button" data-order="sequential" class="is-active">顺序</button>
+              <button type="button" data-order="random">随机</button>
+            </div>
+
+            <label class="field">
+              <span>模块筛选</span>
+              <select id="category-filter"></select>
+            </label>
+
+            <label class="field">
+              <span>关键词</span>
+              <input id="keyword-filter" type="text" placeholder="例如：LoRA / RAG / Agent">
+            </label>
+
+            <div class="action-row">
+              <button type="button" class="ghost-button" id="clear-mistakes">清空错题集</button>
+              <button type="button" class="ghost-button danger" id="reset-history">重置本库记录</button>
+            </div>
+          </section>
+
+          <section class="panel settings-card hidden" id="test-settings">
+            <div class="panel-head">
+              <h2>自测控制</h2>
+            </div>
+
+            <p class="test-copy">
+              从当前题库随机抽取 100 题进行测试，交卷后按百分制评分。60 分以上合格，80 分以上优秀，95 分以上完美。
+            </p>
+
+            <div class="test-rule-grid">
+              <div class="mini-stat">
+                <strong>题量</strong>
+                <span id="test-size-label">100 题</span>
+              </div>
+              <div class="mini-stat">
+                <strong>状态</strong>
+                <span id="test-state-label">未开始</span>
+              </div>
+            </div>
+
+            <div class="action-stack">
+              <button type="button" id="start-test" class="primary-button">开始自测</button>
+              <button type="button" id="submit-test" class="ghost-button">提交试卷</button>
+              <button type="button" id="restart-test" class="ghost-button">重新抽题</button>
+            </div>
+
+            <div id="test-summary" class="test-summary">选择一个题库后开始自测。</div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

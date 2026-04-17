@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Render State</title>
+</head>
+<body>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const view = params.get("view") || "practice";
+    const bankId = params.get("bank") || "llm-core";
+    const studyMode = params.get("study") === "1";
+    const store = {
+      currentBankId: bankId,
+      banks: {
+        [bankId]: {
+          history: {},
+          drafts: {},
+          mistakeBook: [],
+          randomSeed: Date.now(),
+          lastTestResult: null,
+        },
+      },
+      settings: {
+        studyMode,
+        lastView: view,
+      },
+    };
+
+    localStorage.setItem("llm-question-center-v4", JSON.stringify(store));
+    location.replace("/index.html");
+  </script>
+</body>
+</html>
